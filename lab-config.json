@@ -1,0 +1,52 @@
+{
+  "name": "PintOS Lab3: Virtual Memory",
+  "description": "操作系统课程实验三：虚拟内存。镜像只提供工具链，学生首次登录后用 lab-setup 从 Gitea 克隆自己的仓库。",
+  "version": "1.0.0",
+  "category": "os",
+  "difficulty": "intermediate",
+  "estimated_time": "2 weeks",
+  "tags": [
+    "pintos",
+    "virtual-memory",
+    "paging",
+    "mmap",
+    "os"
+  ],
+  "docker": {
+    "base_image": "syrriinge/pintos-sp24:latest",
+    "build_args": {},
+    "run_args": [
+      "--cap-add=SYS_PTRACE",
+      "--security-opt=seccomp=unconfined"
+    ],
+    "network": "lingke-oslab_lingke-network",
+    "workdir": "/home/student",
+    "ports": [],
+    "volumes": [],
+    "environment": {
+      "GITEA_BASE": "http://10.15.29.22:3000",
+      "LAB_REPO": "pintos-project3",
+      "STUDENT_ID": "${STUDENT_ID}"
+    }
+  },
+  "connection": {
+    "protocol": "ssh",
+    "username": "root",
+    "password": "root",
+    "port": 22
+  },
+  "scoring": {
+    "total_points": 100,
+    "checkpoints": []
+  },
+  "metadata": {
+    "author": "OS Course Team",
+    "created_at": "2026-12-01",
+    "updated_at": "2026-12-01",
+    "license": "MIT",
+    "references": [
+      "https://web.stanford.edu/class/cs140/projects/pintos/pintos_3.html",
+      "https://web.stanford.edu/class/cs140/projects/pintos/pintos.pdf"
+    ]
+  }
+}
